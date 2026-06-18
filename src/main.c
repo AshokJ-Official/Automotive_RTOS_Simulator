@@ -1,18 +1,27 @@
 #include <stdio.h>
 #include "../include/task.h"
+#include "../include/queue.h"
 
 int main()
 {
     TCB tasks[MAX_TASKS];
     int taskCount = 0;
     int choice;
+    int taskId;
+
+    Queue readyQueue;
+
+    initQueue(&readyQueue);
 
     do
     {
         printf("\n===== MINI RTOS TASK MANAGER =====\n");
         printf("1. Create Task\n");
         printf("2. Display Tasks\n");
-        printf("3. Exit\n");
+        printf("3. Add Task To Ready Queue\n");
+        printf("4. Display Ready Queue\n");
+        printf("5. Remove Task From Ready Queue\n");
+        printf("6. Exit\n");
         printf("Enter Choice: ");
 
         scanf("%d", &choice);
@@ -28,6 +37,29 @@ int main()
                 break;
 
             case 3:
+                printf("Enter Task ID: ");
+                scanf("%d", &taskId);
+
+                enqueue(&readyQueue, taskId);
+
+                printf("Task Added To Ready Queue\n");
+                break;
+
+            case 4:
+                displayQueue(&readyQueue);
+                break;
+
+            case 5:
+                taskId = dequeue(&readyQueue);
+
+                if(taskId != -1)
+                {
+                    printf("Removed Task ID: %d\n", taskId);
+                }
+
+                break;
+
+            case 6:
                 printf("Exiting...\n");
                 break;
 
@@ -35,7 +67,7 @@ int main()
                 printf("Invalid Choice\n");
         }
 
-    } while(choice != 3);
+    } while(choice != 6);
 
     return 0;
 }

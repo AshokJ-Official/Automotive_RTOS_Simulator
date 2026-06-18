@@ -25,7 +25,8 @@ int main()
         printf("4. Display Ready Queue\n");
         printf("5. Remove Task From Ready Queue\n");
         printf("6. Run Round Robin Scheduler\n");
-        printf("7. Exit\n");
+        printf("7. Run Priority Scheduler\n");
+        printf("8. Exit\n");
         printf("Enter Choice: ");
 
         scanf("%d", &choice);
@@ -69,6 +70,11 @@ int main()
                 break;
 
             case 7:
+                priorityScheduler(tasks,
+                                  taskCount);
+                break;
+
+            case 8:
                 printf("Exiting RTOS Simulator...\n");
                 break;
 
@@ -76,7 +82,7 @@ int main()
                 printf("Invalid Choice\n");
         }
 
-    } while(choice != 7);
+    } while(choice != 8);
 
     return 0;
 }

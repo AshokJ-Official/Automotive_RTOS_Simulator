@@ -15,6 +15,9 @@ void createTask(TCB tasks[], int *count)
     printf("Enter Priority: ");
     scanf("%d", &tasks[*count].priority);
 
+    printf("Enter CPU Time (Ticks): ");
+    scanf("%d", &tasks[*count].cpu_time);
+
     tasks[*count].state = READY;
     tasks[*count].execution_count = 0;
 
@@ -35,7 +38,7 @@ void displayTasks(TCB tasks[], int count)
     }
 
     printf("\n========================================================\n");
-    printf("ID\tPriority\tState\t\tExecutions\n");
+    printf("ID\tPriority\tState\t\tExec\tCPU\n");
     printf("========================================================\n");
 
     for(i = 0; i < count; i++)
@@ -58,11 +61,12 @@ void displayTasks(TCB tasks[], int count)
                 stateStr = "UNKNOWN";
         }
 
-        printf("%d\t%d\t\t%-8s\t%d\n",
-               tasks[i].task_id,
-               tasks[i].priority,
-               stateStr,
-               tasks[i].execution_count);
+        printf("%d\t%d\t\t%-8s\t%d\t%d\n",
+                tasks[i].task_id,
+                tasks[i].priority,
+                stateStr,
+                tasks[i].execution_count,
+                tasks[i].cpu_time);
     }
 
     printf("========================================================\n");

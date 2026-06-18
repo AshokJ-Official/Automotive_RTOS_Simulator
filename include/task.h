@@ -16,6 +16,7 @@ typedef struct
     int priority;
     TaskState state;
     int execution_count;
+    int cpu_time;
 } TCB;
 
 void createTask(TCB tasks[], int *count);

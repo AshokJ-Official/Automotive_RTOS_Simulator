@@ -3,7 +3,7 @@
 
 void createTask(TCB tasks[], int *count)
 {
-    if (*count >= MAX_TASKS)
+    if(*count >= MAX_TASKS)
     {
         printf("Task List Full\n");
         return;
@@ -16,6 +16,7 @@ void createTask(TCB tasks[], int *count)
     scanf("%d", &tasks[*count].priority);
 
     tasks[*count].state = READY;
+    tasks[*count].execution_count = 0;
 
     (*count)++;
 
@@ -25,24 +26,44 @@ void createTask(TCB tasks[], int *count)
 void displayTasks(TCB tasks[], int count)
 {
     int i;
+    char *stateStr;
 
-    if (count == 0)
+    if(count == 0)
     {
         printf("No Tasks Available\n");
         return;
     }
 
-    printf("\n---------------------------------\n");
-    printf("ID\tPriority\tState\n");
-    printf("---------------------------------\n");
+    printf("\n========================================================\n");
+    printf("ID\tPriority\tState\t\tExecutions\n");
+    printf("========================================================\n");
 
-    for (i = 0; i < count; i++)
+    for(i = 0; i < count; i++)
     {
-        printf("%d\t%d\t\t%d\n",
+        switch(tasks[i].state)
+        {
+            case READY:
+                stateStr = "READY";
+                break;
+
+            case RUNNING:
+                stateStr = "RUNNING";
+                break;
+
+            case BLOCKED:
+                stateStr = "BLOCKED";
+                break;
+
+            default:
+                stateStr = "UNKNOWN";
+        }
+
+        printf("%d\t%d\t\t%-8s\t%d\n",
                tasks[i].task_id,
                tasks[i].priority,
-               tasks[i].state);
+               stateStr,
+               tasks[i].execution_count);
     }
 
-    printf("---------------------------------\n");
+    printf("========================================================\n");
 }

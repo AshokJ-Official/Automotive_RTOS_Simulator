@@ -1,7 +1,7 @@
 #ifndef TASK_H
 #define TASK_H
 
-#define MAX_TASKS 5
+#define MAX_TASKS 10
 
 typedef enum
 {
@@ -15,6 +15,7 @@ typedef struct
     int task_id;
     int priority;
     TaskState state;
+    int execution_count;
 } TCB;
 
 void createTask(TCB tasks[], int *count);

@@ -20,9 +20,10 @@ void createTask(TCB tasks[], int *count)
 
     tasks[*count].state = READY;
     tasks[*count].execution_count = 0;
+    tasks[*count].waiting_for_resource = 0;
 
     (*count)++;
-
+     
     printf("Task Created Successfully\n");
 }
 
@@ -38,7 +39,7 @@ void displayTasks(TCB tasks[], int count)
     }
 
     printf("\n========================================================\n");
-    printf("ID\tPriority\tState\t\tExec\tCPU\n");
+    printf("ID\tPri\tState\tExec\tCPU\tWait\n");
     printf("========================================================\n");
 
     for(i = 0; i < count; i++)
@@ -61,12 +62,14 @@ void displayTasks(TCB tasks[], int count)
                 stateStr = "UNKNOWN";
         }
 
-        printf("%d\t%d\t\t%-8s\t%d\t%d\n",
-                tasks[i].task_id,
-                tasks[i].priority,
-                stateStr,
-                tasks[i].execution_count,
-                tasks[i].cpu_time);
+        
+        printf("%d\t%d\t%-8s\t%d\t%d\t%d\n",
+                    tasks[i].task_id,
+                    tasks[i].priority,
+                    stateStr,
+                    tasks[i].execution_count,
+                    tasks[i].cpu_time,
+                    tasks[i].waiting_for_resource);
     }
 
     printf("========================================================\n");

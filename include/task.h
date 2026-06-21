@@ -15,10 +15,13 @@ typedef struct
     int task_id;
     int priority;
     TaskState state;
+
     int execution_count;
     int cpu_time;
-} TCB;
 
+    int waiting_for_resource;
+
+} TCB;
 void createTask(TCB tasks[], int *count);
 void displayTasks(TCB tasks[], int count);
 

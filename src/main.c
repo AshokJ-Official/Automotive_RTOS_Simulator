@@ -2,6 +2,7 @@
 #include "../include/task.h"
 #include "../include/queue.h"
 #include "../include/scheduler.h"
+#include "../include/semaphore.h"
 
 int main()
 {
@@ -9,10 +10,13 @@ int main()
     int taskCount = 0;
     int choice;
     int taskId;
+    int i;
 
     Queue readyQueue;
+    Semaphore canBus;
 
     initQueue(&readyQueue);
+    initSemaphore(&canBus, 1);
 
     do
     {
@@ -26,7 +30,9 @@ int main()
         printf("5. Remove Task From Ready Queue\n");
         printf("6. Run Round Robin Scheduler\n");
         printf("7. Run Priority Scheduler\n");
-        printf("8. Exit\n");
+        printf("8. Acquire Semaphore\n");
+        printf("9. Release Semaphore\n");
+        printf("10. Exit\n");
         printf("Enter Choice: ");
 
         scanf("%d", &choice);
@@ -75,14 +81,63 @@ int main()
                 break;
 
             case 8:
+
+                printf("Enter Task ID: ");
+                scanf("%d", &taskId);
+
+                if(waitSemaphore(&canBus))
+                {
+                    printf("Task %d Acquired Resource\n",
+                           taskId);
+
+                    for(i = 0; i < taskCount; i++)
+                    {
+                        if(tasks[i].task_id == taskId)
+                        {
+                            tasks[i].state = READY;
+                            tasks[i].waiting_for_resource = 0;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    printf("Task %d Blocked\n",
+                           taskId);
+
+                    for(i = 0; i < taskCount; i++)
+                    {
+                        if(tasks[i].task_id == taskId)
+                        {
+                            tasks[i].state = BLOCKED;
+                            tasks[i].waiting_for_resource = 1;
+                            break;
+                        }
+                    }
+                }
+
+                break;
+
+            case 9:
+
+                signalSemaphore(&canBus);
+
+                printf("Resource Released\n");
+
+                break;
+
+            case 10:
+
                 printf("Exiting RTOS Simulator...\n");
+
                 break;
 
             default:
+
                 printf("Invalid Choice\n");
         }
 
-    } while(choice != 8);
+    } while(choice != 10);
 
     return 0;
 }

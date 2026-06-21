@@ -1,3 +1,4 @@
+#include <string.h>
 #ifndef TASK_H
 #define TASK_H
 
@@ -13,7 +14,12 @@ typedef enum
 typedef struct
 {
     int task_id;
+
+    char ecu_name[30];
+
     int priority;
+    int original_priority;
+
     TaskState state;
 
     int execution_count;

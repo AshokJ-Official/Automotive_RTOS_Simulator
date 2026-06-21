@@ -29,9 +29,12 @@ void roundRobinScheduler(Queue *q,
             tasks[i].state = RUNNING;
 
             printf("Context Switch Occurred\n");
-            printf("Task %d Selected\n", taskId);
 
-            printf("Task %d State : RUNNING\n", taskId);
+            printf("ECU Selected : %s\n",
+                   tasks[i].ecu_name);
+
+            printf("%s State : RUNNING\n",
+                   tasks[i].ecu_name);
 
             printf("Executing Time Slice...\n");
 
@@ -51,20 +54,20 @@ void roundRobinScheduler(Queue *q,
             {
                 tasks[i].state = BLOCKED;
 
-                printf("Task %d Completed\n",
-                       taskId);
+                printf("%s Completed\n",
+                       tasks[i].ecu_name);
             }
             else
             {
                 tasks[i].state = READY;
 
-                printf("Task %d State : READY\n",
-                       taskId);
+                printf("%s State : READY\n",
+                       tasks[i].ecu_name);
 
                 enqueue(q, taskId);
 
-                printf("Task %d Reinserted Into Ready Queue\n",
-                       taskId);
+                printf("%s Reinserted Into Ready Queue\n",
+                       tasks[i].ecu_name);
             }
 
             break;
@@ -73,6 +76,7 @@ void roundRobinScheduler(Queue *q,
 
     printf("=====================================\n");
 }
+
 void priorityScheduler(TCB tasks[],
                        int taskCount)
 {
@@ -107,11 +111,14 @@ void priorityScheduler(TCB tasks[],
     printf("      PRIORITY SCHEDULER\n");
     printf("=====================================\n");
 
-    printf("Task %d Selected\n",
-           tasks[highest].task_id);
+    printf("ECU Selected : %s\n",
+           tasks[highest].ecu_name);
 
     printf("Priority : %d\n",
            tasks[highest].priority);
+
+    printf("%s State : RUNNING\n",
+           tasks[highest].ecu_name);
 
     tasks[highest].execution_count++;
 
@@ -127,12 +134,15 @@ void priorityScheduler(TCB tasks[],
     {
         tasks[highest].state = BLOCKED;
 
-        printf("Task %d Completed\n",
-               tasks[highest].task_id);
+        printf("%s Completed\n",
+               tasks[highest].ecu_name);
     }
     else
     {
         tasks[highest].state = READY;
+
+        printf("%s State : READY\n",
+               tasks[highest].ecu_name);
     }
 
     printf("=====================================\n");

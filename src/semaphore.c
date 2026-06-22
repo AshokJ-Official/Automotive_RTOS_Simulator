@@ -13,6 +13,7 @@ int waitSemaphore(Semaphore *sem)
         sem->count--;
 
         printf("Semaphore Acquired\n");
+      
 
         return 1;
     }
@@ -27,4 +28,5 @@ void signalSemaphore(Semaphore *sem)
     sem->count++;
 
     printf("Semaphore Released\n");
+    
 }

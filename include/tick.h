@@ -4,5 +4,6 @@
 extern int systemTick;
 
 void incrementTick();
+int getCurrentTick();
 
 #endif

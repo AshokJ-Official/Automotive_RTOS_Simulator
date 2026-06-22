@@ -7,6 +7,10 @@
 #include "../include/message_queue.h"
 #include "../include/can.h"
 #include "../include/lin.h"
+#include "../include/network_manager.h"
+#include "../include/sensor.h"
+#include "../include/logger.h"
+#include "../include/dashboard.h"
 
 
 int main()
@@ -23,7 +27,8 @@ int main()
     MessageQueue canMessages;
     CANBus vehicleCAN;
     LINBus vehicleLIN;
-    
+    SensorData vehicleSensors;
+    Logger systemLogger;
 
     int ecuCount;
 
@@ -33,6 +38,8 @@ int main()
     initMessageQueue(&canMessages);
     initCANBus(&vehicleCAN);
     initLINBus(&vehicleLIN);
+    initSensors(&vehicleSensors);
+    initLogger(&systemLogger);
     
 
     do
@@ -63,7 +70,12 @@ int main()
         printf("20. Receive LIN Frame\n");
         printf("21. Display LIN Frames\n");
         printf("22. LIN Statistics\n");
-        printf("23. Exit\n");
+        printf("23. Vehicle Network Status\n");
+        printf("24. Update Sensor Values\n");
+        printf("25. Display Sensors\n");
+        printf("26. Display Logs\n");
+        printf("27. System Dashboard\n");
+        printf("28. Exit\n");
         
         
         printf("Enter Choice: ");
@@ -75,6 +87,8 @@ int main()
             case 1:
 
                 createTask(tasks, &taskCount);
+                addLog(&systemLogger,
+           "Task Created");
                 break;
 
             case 2:
@@ -115,12 +129,16 @@ int main()
                 roundRobinScheduler(&readyQueue,
                                     tasks,
                                     taskCount);
+                addLog(&systemLogger,
+                        "Round Robin Scheduler Executed");
                 break;
 
             case 7:
 
                 priorityScheduler(tasks,
                                   taskCount);
+                addLog(&systemLogger,
+                        "Priority Scheduler Executed");
                 break;
 
             case 8:
@@ -276,13 +294,17 @@ int main()
             case 15:
 
                 sendCANFrame(&vehicleCAN);
+                addLog(&systemLogger,
+                    "CAN Frame Sent");
+
 
                 break;
 
             case 16:
 
                 receiveCANFrame(&vehicleCAN);
-
+                addLog(&systemLogger,
+                    "CAN Frame Received");
                 break;
 
             case 17:
@@ -300,13 +322,16 @@ int main()
             case 19:
 
                 sendLINFrame(&vehicleLIN);
+                addLog(&systemLogger,
+                    "LIN Frame Sent");
 
                 break;
 
             case 20:
 
                 receiveLINFrame(&vehicleLIN);
-
+                addLog(&systemLogger,
+                    "LIN Frame Received");
                 break;
 
             case 21:
@@ -320,9 +345,45 @@ int main()
                 displayLINStatistics(&vehicleLIN);
 
                 break;
-            
-                
             case 23:
+
+                displayNetworkStatus(&vehicleCAN,
+                                    &vehicleLIN);
+
+                break;
+                
+            case 24:
+
+                updateSensors(&vehicleSensors);
+                addLog(&systemLogger,
+                    "Sensors Updated");
+
+                break;
+
+            case 25:
+
+                displaySensors(&vehicleSensors);
+
+                break;
+            case 26:
+
+                displayLogs(&systemLogger);
+
+                break;
+            
+            case 27:
+
+                displaySystemDashboard(
+                        tasks,
+                        taskCount,
+                        &vehicleCAN,
+                        &vehicleLIN,
+                        &canMessages,
+                        &vehicleSensors);
+
+                break;
+
+            case 28:
 
                 printf("Exiting RTOS Simulator...\n");
 
@@ -333,7 +394,7 @@ int main()
                 printf("Invalid Choice\n");
         }
 
-    } while(choice != 23);
+    } while(choice != 28);
 
     return 0;
 }

@@ -58,6 +58,7 @@ void createTask(TCB tasks[], int *count)
     (*count)++;
      
     printf("Task Created Successfully\n");
+    
 }
 
 void displayTasks(TCB tasks[], int count)

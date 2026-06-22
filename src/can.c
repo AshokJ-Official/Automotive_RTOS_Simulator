@@ -61,6 +61,7 @@ void sendCANFrame(CANBus *bus)
     bus->totalFramesSent++;
 
     printf("CAN Frame Sent Successfully\n");
+    
 }
 
 void receiveCANFrame(CANBus *bus)
@@ -111,6 +112,7 @@ void receiveCANFrame(CANBus *bus)
     bus->count--;
 
     bus->totalFramesReceived++;
+    
 }
 
 void displayCANFrames(CANBus *bus)

@@ -10,3 +10,8 @@ void incrementTick()
     printf("\n========== SYSTEM TICK %d ==========\n",
            systemTick);
 }
+
+int getCurrentTick()
+{
+    return systemTick;
+}

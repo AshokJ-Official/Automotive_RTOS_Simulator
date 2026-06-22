@@ -39,6 +39,7 @@ void sendLINFrame(LINBus *bus)
     bus->totalFramesSent++;
 
     printf("LIN Frame Sent Successfully\n");
+    
 }
 
 void receiveLINFrame(LINBus *bus)
@@ -82,6 +83,7 @@ void receiveLINFrame(LINBus *bus)
     bus->count--;
 
     bus->totalFramesReceived++;
+    
 }
 
 void displayLINFrames(LINBus *bus)

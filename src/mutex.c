@@ -17,6 +17,7 @@ int lockMutex(Mutex *m,
 
         printf("Mutex Acquired By Task %d\n",
                taskId);
+        
 
         return 1;
     }
@@ -33,4 +34,5 @@ void unlockMutex(Mutex *m)
 
     m->locked = 0;
     m->ownerTaskId = -1;
+    
 }

@@ -72,6 +72,7 @@ void roundRobinScheduler(Queue *q,
 
             break;
         }
+       
     }
 
     printf("=====================================\n");
@@ -146,4 +147,5 @@ void priorityScheduler(TCB tasks[],
     }
 
     printf("=====================================\n");
+    
 }

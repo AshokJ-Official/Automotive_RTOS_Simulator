@@ -27,6 +27,8 @@ int sendMessage(MessageQueue *mq,
 
     printf("Message %d Sent\n",
            message);
+    
+    
 
     return 1;
 }
@@ -59,6 +61,8 @@ int receiveMessage(MessageQueue *mq)
 
     printf("Message %d Received\n",
            message);
+
+   
 
     return message;
 }
